@@ -1,0 +1,25 @@
+{
+  "name": "Fifteen Two Hand Counter",
+  "short_name": "Hand Counter",
+  "description": "Count any cribbage hand and see how every point is scored.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#e6e3df",
+  "theme_color": "#e6e3df",
+  "icons": [
+    {
+      "src": "../icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

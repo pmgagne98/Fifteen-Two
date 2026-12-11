@@ -1,6 +1,6 @@
 // Fifteen Two offline support. Bump VERSION whenever the app files change.
-const VERSION = 'fifteen-two-v5';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest'];
+const VERSION = 'fifteen-two-v6';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'counter/', 'counter/manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL).then(() => c.add('icon.png').catch(() => {}))).then(() => self.skipWaiting()));
@@ -13,8 +13,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   // The app page: try the network first so updates arrive, fall back to the saved copy offline.
   if (req.mode === 'navigate'){
-    e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('index.html', copy)); return res; })
-      .catch(() => caches.match('index.html')));
+    e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return res; })
+      .catch(() => caches.match(req).then(hit => hit || caches.match('index.html'))));
     return;
   }
   // Everything else (icons, fonts): saved copy first, refresh it in the background.
